@@ -1,4 +1,4 @@
-[![Uplink Voice · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/voice.svg)](https://uplinkmessenger.com/tests/?repo=uplink-voice)
+[![Uplink Voice · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/voice.svg)](https://uplinkmessenger.com/tests/?repo=voice)
 
 Make WebRTC calls, share screen audio and record each voice on its own track.
 
