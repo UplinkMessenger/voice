@@ -37,7 +37,7 @@ class RtcMedia implements VoiceMedia, FallbackMedia, ScreenMedia, ScreenSoundMed
   static bool _never() => false;
 
   /// Whether a muted microphone is kept open on a Mac, where it is otherwise let go of ([micLetGoAfter]): push to
-  /// talk's key is held and let go of too often for the Mac's sound to be started again each time (lib/keys.dart).
+  /// talk's key is held and let go of too often for the Mac's sound to be started again each time (lib/app/keys.dart).
   final bool Function() keepsMicMuted;
 
   /// Settings' microphone test, made light where the native half can say how loud the microphone is (the Mac's,
@@ -251,7 +251,7 @@ class RtcMedia implements VoiceMedia, FallbackMedia, ScreenMedia, ScreenSoundMed
 
   /// Whether the microphone has been heard at all since the call began: false from [start] until a reading has its
   /// level. On a Mac the system's sound takes about three seconds to start (Apple's audio engine and its voice
-  /// processing: docs/performance-audit.md) and nothing connects meanwhile, so the screens say that the microphone
+  /// processing: docs/reports/performance-audit.md) and nothing connects meanwhile, so the screens say that the microphone
   /// is starting (lib/voice/call_wait.dart) and not nothing.
   final ValueNotifier<bool> micLive = ValueNotifier(false);
 
@@ -283,7 +283,7 @@ class RtcMedia implements VoiceMedia, FallbackMedia, ScreenMedia, ScreenSoundMed
   /// The app was put away or brought back ([CallSeen]): how loud each voice is is read only while a face can be seen
   /// rippling. Put away, the readings stop, every face rests, and the meter that measures this device's own voice
   /// while it is alone in the call is closed, so a phone left alone in a space with its screen off runs no sound at
-  /// all (it ran a whole call to itself: docs/performance-audit.md, "Calls"). Brought back, they begin again at once.
+  /// all (it ran a whole call to itself: docs/reports/performance-audit.md, "Calls"). Brought back, they begin again at once.
   void _seenChanged() {
     if (!_on) return;
     if (CallSeen.now.value) {
